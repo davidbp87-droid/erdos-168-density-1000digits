@@ -1,6 +1,7 @@
 # Erdős #168 — density constant ρ to 1000 digits (conditional)
 
-**Finite computation, not a solution. Irrationality remains open; no prize.**
+**Finite computation, not a solution; no prize.** This package does not
+decide irrationality or transcendence of ρ (see Limitations).
 Erdős Problem #168 asks for lim F(N)/N, F(N) the largest subset of
 {1,…,N} with no triple {n,2n,3n}, and whether the limit ρ is irrational.
 
@@ -35,12 +36,18 @@ Prior record located 2026-12-27: OEIS A386439 (35 digits, Eberhard);
 Li–Li–Yang print about 63 digits; David Balsa's earlier computation
 170 digits (EPAD rxf6d0, VERIFIED conditional, 2026-12-24). Novelty
 checked 2026-12-27 before computing and again before packaging:
-OEIS A386439/A057561/A004059, Zenodo/DataCite Dec-2026 #168 items
-(discrepancy means/variance, irrationality explicitly open), EPAD
-#168 submissions (170 digits; finite-strip irrationality; denominator
-bounds). No computation beyond 170 digits located — a negative search,
-not a priority proof. This extends 170 → 1000 digits; it is an immediate
-computational corollary of the cited formula, not a new theorem.
+OEIS A386439/A057561/A004059, Zenodo/DataCite Dec-2026 #168 items,
+EPAD #168 submissions (170 digits; finite-strip irrationality;
+denominator bounds). No computation beyond 170 digits located — a
+negative search, not a priority proof. This extends 170 → 1000 digits;
+it is an immediate computational corollary of the cited formula, not a
+new theorem. Correction 2026-12-27 (EPAD verdict j8adv2, VERIFIED
+conditional on Li–Li–Yang; reviewer reran the code, computed the
+series independently — all 1000 digits agree — and matched an exact
+solver not using the formula for every k ≤ 220): the novelty check
+above missed a Zenodo deposit by Yi Yu claiming ρ is transcendental
+(see Limitations), and more digits on their own would add little to
+the problem (reviewer's assessment, accepted here).
 
 ## Method
 
@@ -74,6 +81,31 @@ for b>2271 it is ≤3·2^-3600 in total (Σ_a2^-a=2, Σ_{b>2271}3^-b
 - Pilot E=600 reproduces the 170-digit result and f(114057)=76039.
 
 `./run.sh` regenerates and verifies (Python 3 + NumPy, a few minutes).
+Correction clean-copy check 2026-12-27: `nice -n 10 python3
+verify168.py result168.json` in a fresh copy — ALL CHECKS PASS
+(clean_verify_2026-12-27.log); the full regeneration was not rerun
+for this text-only correction.
+
+## Limitations
+
+- Conditional: everything rests on the Li–Li–Yang formula
+  (arXiv:2612.11149). Its proof was not re-checked here, and the EPAD
+  reviewer (j8adv2) likewise did not check it. The VERIFIED verdict is
+  conditional on that formula.
+- Unchecked transcendence claim: Yi Yu has deposited a claim on
+  Zenodo (DOI 10.5281/zenodo.25646723, dated 26 December 2026 per the
+  EPAD reviewer) that ρ is transcendental, which would settle the
+  irrationality question if correct. It is cited here only as an
+  unchecked claim, not as a fact: the EPAD reviewer explicitly did
+  not check it, and neither did we; it is not used anywhere in this
+  package. Existence/author/claim were corroborated 2026-12-27 from
+  the reviewer's note and a public listing of Zenodo deposits of
+  24–26 December 2026 (which quotes 'there has been no human peer
+  review'); a direct fetch of the Zenodo record returned HTTP 403
+  that day, so its exact title and metadata were not independently
+  confirmed here.
+- Digits alone do not bear on irrationality; per the reviewer, more
+  digits would add little.
 
 ## Disclosure
 
