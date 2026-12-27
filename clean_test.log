@@ -1,0 +1,15 @@
+E 3600 B 2271 points 4091360 gen sec 0.53
+sorted sec 31.43 mingap 6.297956861089915e-05 smallgaps<1e-9 0
+exact small-gap adjacencies checked 0
+scan sec 59.93 f(K) 2727574 increments 2727574
+f_at {5000: 3335, 5020: 3347, 10000: 6667, 50000: 33334, 100000: 66668, 4091360: 2727574} tau_at {5000: 1665, 5020: 1673, 10000: 3333, 50000: 16666, 100000: 33332, 4091360: 1363786}
+interval width units at scale 2969062290675875037743291903586066704178621252836612349172334338975810 tail*scale 2.9690622906758752e+69
+rho=0.80096575500655898909042032638808241322472498911028458781919045603644708044249630...
+WROTE result_regen.json sec 62.2
+brute corner cover k<=22 PASS; corners 14
+negative control wrong-gamma differs at 934 of 2000 ks: rejected as control
+direct tau recount PASS at [22, 100, 1000, 5000, 5020, 10000, 50000, 100000, 500000, 1000000, 2000000, 4091360]
+alt series digits PASS (1000 digits agree)
+known 170-digit control PASS; perturbed-digit negative control rejected
+ALL CHECKS PASS
+REGEN MATCH
